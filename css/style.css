@@ -1,1 +1,129 @@
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
 
+body {
+    background-color: navy;
+    color: white;
+    margin: 10px;
+}
+
+header {
+    text-align: center;
+}
+
+main {
+    background-color: white;
+    padding: 10px;
+}
+
+.panel {
+    background-color: white;
+    color: navy;
+    border: 2px solid navy;
+    padding: 12px;
+    margin-top: 15px;
+    min-width: 0;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+}
+input {
+    background-color: white;
+    color: navy;
+    padding: 8px;
+    margin-top: 5px;
+    border: 2px solid navy;
+    width: 100%;
+}
+
+button {
+    display: block;
+    margin-top: 15px;
+    padding: 10px;
+    background-color: darkred;
+    color: white;
+    border: 2px solid navy;
+}
+
+#resetButton {
+    background-color: white;
+    color: navy;
+}
+
+button:disabled {
+    background-color: lightgray;
+    color: navy;
+}
+
+/* Align the loot items into columns. */
+#lootRows {
+    display: contents;
+}
+.loot-table {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr) minmax(0, 2fr) auto;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.loot-header {
+    font-weight: 600;
+    border-bottom: 2px solid navy;
+    padding-bottom: 0.25rem;
+    overflow-wrap: anywhere;
+}
+
+.loot-row {
+    display: contents;
+}
+
+.loot-cell {
+    padding: 0.25rem 0;
+    overflow-wrap: anywhere;
+}
+
+.loot-cell button {
+    width: 100%;
+    margin-top: 0;
+    padding: 8px 4px;
+}
+/* Add space between the results and buttons. */
+.total-row, #splitResults {
+    margin-top: 20px;
+    font-weight: bold;
+}
+#splitResults p {
+    margin-top: 15px;
+}
+
+#addMessage, #splitMessage {
+    color: darkred;
+}
+
+/* Hide results when they are not needed. */
+.hidden {
+    display: none;
+}
+
+/* Display two columns on larger screens. */
+@media (min-width: 768px) {
+    main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 1rem;
+        padding: 20px;
+    }
+
+    .panel {
+        padding: 20px;
+        margin-top: 0;
+    }
+
+    .reflection {
+        grid-column: span 2;
+    }
+}
