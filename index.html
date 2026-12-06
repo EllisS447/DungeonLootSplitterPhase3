@@ -1,1 +1,83 @@
+      <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Sydney Ellis">
+    <title>Dungeon Loot Splitter</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
 
+<body>
+    <header>
+        <h1>Dungeon Loot Splitter</h1>
+    </header>
+    <main>
+        <section class="panel">
+            <h2>Party Setup</h2>
+            <label for="partySize">Number of Party Members:</label>
+            <input type="number" id="partySize" min="1" step="1" value="1" required>
+        </section>
+
+        <section class="panel">
+            <h2>Add Loot</h2>
+
+            <label for="lootName">Loot Name:</label>
+            <input type="text" id="lootName" required>
+            <label for="lootValue">Loot Value:</label>
+            <input type="number" id="lootValue" min="0" step="0.01" required>
+
+            <label for="lootQuantity">Quantity:</label>
+            <input type="number" id="lootQuantity" min="1" step="1" required>
+
+            <button id="addLootButton">Add Loot</button>
+            <p id="addMessage" aria-live="polite"></p>
+        </section>
+
+        <section class="panel">
+            <h2>Loot List</h2>
+            <div id="noLootMessage">No loot added</div>
+            <div id="lootTable" class="loot-table hidden" role="table" aria-label="Loot List">
+                <div class="loot-row" role="row">
+                    <div class="loot-header" role="columnheader">Name</div>
+                    <div class="loot-header" role="columnheader">Value</div>
+                    <div class="loot-header" role="columnheader">Quantity</div>
+                    <div class="loot-header" role="columnheader">Remove</div>
+                </div>
+                <div id="lootRows" role="rowgroup"></div>
+            </div>
+
+            <div id="totalRow" class="total-row hidden">
+                Total Loot: $<span id="totalLoot">0.00</span>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Split Loot</h2>
+
+            <button id="splitLootButton" disabled>Split Loot</button>
+            <button id="resetButton">Reset All</button>
+            <div id="splitResults" class="hidden" aria-live="polite">
+                <p>Total Loot: $<span id="splitTotal">0.00</span></p>
+                <p>Loot Per Party Member: <span id="lootPerMember">$0.00</span></p>
+            </div>
+
+            <p id="splitMessage" aria-live="polite"></p>
+        </section>
+        <section class="panel reflection">
+            <h2>Logic Explanation</h2>
+            <p>I used the loot array to keep track of each loot item.
+            I added quantity so the user can add more than one of the
+            same item without entering it multiple times.
+            The updateUI() function goes through the array to calculate
+            the total and display the current loot. The if statements
+            prevent invalid entries from being added to the array.
+            They also control which results are visible and when the
+            Split Loot button can be used. Whenever loot is added or
+            removed or the party size changes, the results automatically
+            update.</p>
+        </section>
+    </main>
+</body>
+</html>
